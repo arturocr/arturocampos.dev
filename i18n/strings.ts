@@ -40,8 +40,6 @@ const LangStrings: Record<string, Record<string, string>> = {
     'invalid-children': 'Enter a whole number, 0 or more',
     'invalid-exchange-rate': 'Enter an exchange rate above 0',
     'invalid-salary': 'Enter an amount of 0 or more',
-    'irazu-description':
-      "An email client for Mac I built to bring all my Google and G Suite accounts together. It's closed source for now.",
     language: 'Language',
     'locale-en': 'EN',
     'locale-es': 'ES',
@@ -55,8 +53,6 @@ const LangStrings: Record<string, Record<string, string>> = {
     'open-calculator': 'Open the calculator',
     'per-month': 'a month',
     'percentage-retained': 'Percentage Retained',
-    'calculator-screenshot-alt':
-      'The calculator showing the net salary and deductions for a gross salary of 1,500,000 colones',
     'photo-alt': 'Portrait of Arturo Campos',
     projects: 'Projects',
     resume: 'Resume',
@@ -116,8 +112,6 @@ const LangStrings: Record<string, Record<string, string>> = {
     'invalid-children': 'Ingrese un número entero de 0 o más',
     'invalid-exchange-rate': 'Ingrese un tipo de cambio mayor a 0',
     'invalid-salary': 'Ingrese un monto de 0 o más',
-    'irazu-description':
-      'Un cliente de correo para Mac que construí para centralizar todas mis cuentas de Google y G Suite. Por ahora es de código cerrado.',
     language: 'Idioma',
     'locale-en': 'EN',
     'locale-es': 'ES',
@@ -131,8 +125,6 @@ const LangStrings: Record<string, Record<string, string>> = {
     'open-calculator': 'Abrir la calculadora',
     'per-month': 'mensuales',
     'percentage-retained': 'Porcentaje Retenido',
-    'calculator-screenshot-alt':
-      'La calculadora con el salario neto y las deducciones de un salario bruto de 1,500,000 colones',
     'photo-alt': 'Retrato de Arturo Campos',
     projects: 'Proyectos',
     resume: 'Currículo',
