@@ -90,7 +90,7 @@ import { mdxOptions } from '@/lib/mdx';
 />;
 ```
 
-`Image`, `Vimeo`, and `YouTube` must be cast as `any` for the `components` prop. `rehype-raw` is configured with `passThrough` for MDX-specific node types to allow `mdx-prism` syntax highlighting to work alongside MDX JSX.
+`Image`, `Vimeo`, and `YouTube` must be cast as `any` for the `components` prop. `rehype-raw` is configured with `passThrough` for MDX-specific node types to allow the `lib/rehype-prism.ts` syntax highlighting to work alongside MDX JSX.
 
 ### i18n
 

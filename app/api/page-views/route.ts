@@ -7,12 +7,9 @@ export async function GET(request: NextRequest) {
   const slug = searchParams.get('slug') || undefined;
 
   try {
-    const auth = new google.auth.GoogleAuth({
-      credentials: {
-        client_email: process.env.GOOGLE_CLIENT_EMAIL,
-        client_id: process.env.GOOGLE_CLIENT_ID,
-        private_key: process.env.GOOGLE_PRIVATE_KEY,
-      },
+    const auth = new google.auth.JWT({
+      email: process.env.GOOGLE_CLIENT_EMAIL,
+      key: process.env.GOOGLE_PRIVATE_KEY,
       scopes: ['https://www.googleapis.com/auth/analytics.readonly'],
     });
 

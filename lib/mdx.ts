@@ -1,7 +1,8 @@
-import mdxPrism from 'mdx-prism';
 import remarkCodeTitles from 'remark-code-titles';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
+
+import rehypePrism from '@/lib/rehype-prism';
 
 export const mdxOptions = {
   remarkPlugins: [remarkCodeTitles, remarkGfm] as any[],
@@ -18,6 +19,6 @@ export const mdxOptions = {
         ],
       },
     ],
-    mdxPrism,
+    rehypePrism,
   ] as any[],
 };
