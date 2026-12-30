@@ -22,8 +22,8 @@ Commits are enforced by commitlint (conventional commits) via Husky. Allowed typ
 ## Code Style
 
 - TypeScript with strict mode - `.ts` and `.tsx` files
-- Prettier: single quotes, `jsxSingleQuote: true`, trailing commas (es5), 2-space indent, semicolons, no tabs
-- ESLint extends `next` and `prettier` (flat config in `eslint.config.mjs`)
+- oxfmt (`.oxfmtrc.json`): single quotes, `jsxSingleQuote: true`, trailing commas (es5), 2-space indent, semicolons, no tabs
+- oxlint (`.oxlintrc.json`): `react` plugin, `correctness` rules as errors and `suspicious` rules as warnings
 - Path aliases via tsconfig: `@/components/*`, `@/i18n/*`, `@/lib/*`, `@/styles/*`
 - Shared type definitions in `types/index.ts`
 

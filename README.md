@@ -16,6 +16,7 @@ Personal website and blog built with Next.js, TypeScript, and Tailwind CSS. Cont
 ```
 ├── app/
 │   ├── layout.tsx             # Root layout (metadata, GA scripts, CSS imports)
+│   ├── api/page-views/route.ts# Page views from Google Analytics
 │   └── [locale]/              # Locale-aware pages
 │       ├── layout.tsx         # Locale layout (Header + Footer)
 │       ├── page.tsx           # Home
@@ -35,19 +36,39 @@ Personal website and blog built with Next.js, TypeScript, and Tailwind CSS. Cont
 ├── lib/                       # Content utilities and helper functions
 ├── proxy.ts                   # Locale routing middleware
 ├── public/                    # Static assets
-└── styles/                    # Global CSS (Tailwind theme, Prism syntax highlighting)
+├── scripts/                   # Sitemap generation (runs after each build)
+├── styles/                    # Global CSS (Tailwind theme, Prism syntax highlighting)
+└── types/                     # Shared type definitions
 ```
 
 ## Getting Started
+
+Requires [Node.js](https://nodejs.org) 26 (pinned in `.nvmrc` and `package.json`) and [pnpm](https://pnpm.io).
 
 ```bash
 git clone git@github.com:arturocr/arturocampos.dev.git
 cd arturocampos.dev
 pnpm install
+cp .env.template .env.local
 pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Environment Variables
+
+The site runs without these, but the related features need them. See `.env.template` for where to find the Google values; the Giscus ones come from [giscus.app](https://giscus.app).
+
+| Variable                              | Used for                 |
+| ------------------------------------- | ------------------------ |
+| `GOOGLE_ANALYTICS_PROPERTY_ID`        | Page view counts         |
+| `GOOGLE_CLIENT_EMAIL`                 | Page view counts         |
+| `GOOGLE_PRIVATE_KEY`                  | Page view counts         |
+| `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID`    | Google AdSense           |
+| `NEXT_PUBLIC_ADSENSE_CALCULATOR_SLOT` | Ad on the tax calculator |
+| `NEXT_PUBLIC_GISCUS_REPO`             | Giscus comments          |
+| `NEXT_PUBLIC_GISCUS_REPO_ID`          | Giscus comments          |
+| `NEXT_PUBLIC_GISCUS_CATEGORY_ID`      | Giscus comments          |
 
 ## Commands
 
@@ -70,7 +91,7 @@ data/posts/en/my-post.mdx
 data/posts/es/my-post.mdx
 ```
 
-Each MDX file requires frontmatter with the following fields:
+Each blog post starts with frontmatter. `slug` must match the file name, and `image` is optional:
 
 ```mdx
 ---
@@ -78,6 +99,7 @@ slug: my-post
 date: '2024-01-01'
 title: My Post Title
 description: A short description of the post.
+image: /images/blog/my-post.png
 ---
 ```
 
