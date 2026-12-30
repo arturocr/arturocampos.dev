@@ -66,7 +66,7 @@ The matcher regex excludes static files, API routes, and `_next/*`. Extensions u
 Content is MDX files under `data/`, organized by type and locale:
 
 - `data/posts/{en,es}/` - Blog posts (frontmatter: `slug`, `date`, `title`, `description`)
-- `data/content/{en,es}/` - Static page content (index, uses)
+- `data/content/{en,es}/` - Static page content (index, uses). In `uses`, items are written as `- **Name** note`, and `updated` in the frontmatter is the date shown on the page
 - `data/calculator-config.json` - Tax calculator configuration
 
 `lib/content.ts` reads/parses MDX with gray-matter. `lib/mdx.ts` exports shared MDX plugin options for `next-mdx-remote/rsc`.

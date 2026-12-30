@@ -15,6 +15,13 @@ const shortDateOptions: Intl.DateTimeFormatOptions = {
   day: '2-digit',
 };
 
+// Front matter dates are in UTC, so the month can't shift with the time zone
+const monthOptions: Intl.DateTimeFormatOptions = {
+  year: 'numeric',
+  month: 'long',
+  timeZone: 'UTC',
+};
+
 const siteBaseUrl = `https://${domain}`;
 
 const title = 'Arturo Campos – Senior Full-Stack Agentic Engineer';
@@ -32,6 +39,7 @@ export {
   dateOptions,
   description,
   domain,
+  monthOptions,
   ogImage,
   shortDateOptions,
   siteBaseUrl,

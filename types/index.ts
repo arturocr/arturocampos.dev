@@ -5,6 +5,7 @@ export interface FrontMatter {
   slug?: string;
   image?: string;
   author?: string;
+  updated?: Date;
   [key: string]: unknown;
 }
 
