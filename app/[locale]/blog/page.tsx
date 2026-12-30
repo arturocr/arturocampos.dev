@@ -4,7 +4,7 @@ import BlogPost from '@/components/blog-post';
 import Heading from '@/components/heading';
 import Pagination from '@/components/pagination';
 import { getTranslation } from '@/i18n/getTranslation';
-import { siteBaseUrl } from '@/lib/constants';
+import { ogImage, siteBaseUrl } from '@/lib/constants';
 import { getSortedPostsData } from '@/lib/content';
 import { getLocalizedPath } from '@/lib/util';
 
@@ -25,7 +25,13 @@ export async function generateMetadata({
     title: t('blog'),
     description,
     alternates: { canonical: url },
-    openGraph: { title: pageTitle, description, url, locale },
+    openGraph: {
+      title: pageTitle,
+      description,
+      images: [ogImage],
+      url,
+      locale,
+    },
   };
 }
 

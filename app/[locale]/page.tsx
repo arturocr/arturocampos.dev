@@ -9,7 +9,7 @@ import PublishedDate from '@/components/published-date';
 import ReadMore from '@/components/read-more';
 import SalaryPreview from '@/components/tax-calculator/salary-preview';
 import { getTranslation } from '@/i18n/getTranslation';
-import { siteBaseUrl } from '@/lib/constants';
+import { ogImage, siteBaseUrl } from '@/lib/constants';
 import { getContent, getData, getSortedPostsData } from '@/lib/content';
 import { mdxOptions } from '@/lib/mdx';
 import { getLocalizedPath } from '@/lib/util';
@@ -33,6 +33,7 @@ export async function generateMetadata({
     alternates: { canonical: url },
     openGraph: {
       description: frontMatter.description,
+      images: [ogImage],
       locale,
       url,
     },

@@ -8,7 +8,7 @@ import PostViews from '@/components/post-views';
 import Vimeo from '@/components/vimeo';
 import YouTube from '@/components/youtube';
 import { getTranslation } from '@/i18n/getTranslation';
-import { siteBaseUrl } from '@/lib/constants';
+import { ogImage, siteBaseUrl } from '@/lib/constants';
 import { getContent } from '@/lib/content';
 import { mdxOptions } from '@/lib/mdx';
 import { getLocalizedPath } from '@/lib/util';
@@ -30,6 +30,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${t('uses')} - Arturo Campos`,
       description: frontMatter.description,
+      images: [ogImage],
       url,
       locale,
     },

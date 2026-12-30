@@ -4,7 +4,7 @@ import Script from 'next/script';
 import Analytics from '@/components/analytics';
 import Footer from '@/components/footer';
 import Header from '@/components/header';
-import { description, siteBaseUrl, title } from '@/lib/constants';
+import { description, ogImage, siteBaseUrl, title } from '@/lib/constants';
 import { GA_TRACKING_ID } from '@/lib/gtag';
 
 import '@/styles/custom.css';
@@ -23,14 +23,7 @@ export const metadata: Metadata = {
     url: siteBaseUrl,
     title,
     description,
-    images: [
-      {
-        url: '/images/og.png',
-        width: 1280,
-        height: 720,
-        alt: title,
-      },
-    ],
+    images: [ogImage],
   },
   twitter: {
     card: 'summary_large_image',

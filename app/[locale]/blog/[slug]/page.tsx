@@ -12,7 +12,7 @@ import PublishedDate from '@/components/published-date';
 import Vimeo from '@/components/vimeo';
 import YouTube from '@/components/youtube';
 import { getTranslation } from '@/i18n/getTranslation';
-import { siteBaseUrl } from '@/lib/constants';
+import { ogImage, siteBaseUrl } from '@/lib/constants';
 import { getAllPostSlugs, getContent } from '@/lib/content';
 import { mdxOptions } from '@/lib/mdx';
 import { getLocalizedPath } from '@/lib/util';
@@ -32,7 +32,7 @@ export async function generateMetadata({
   const url = `${siteBaseUrl}${path}`;
   const featuredImage = frontMatter.image
     ? `${siteBaseUrl}${frontMatter.image}`
-    : `${siteBaseUrl}/images/og.png`;
+    : `${siteBaseUrl}${ogImage.url}`;
 
   return {
     title: frontMatter.title,
