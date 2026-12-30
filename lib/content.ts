@@ -1,5 +1,6 @@
 import fs from 'fs';
 import matter from 'gray-matter';
+import { notFound } from 'next/navigation';
 import path from 'path';
 import { cache } from 'react';
 
@@ -95,3 +96,14 @@ export const getContent = cache(
     };
   }
 );
+
+// Same as getContent, but shows the 404 page when the file doesn't exist
+export const getContentOrNotFound = (
+  params: GetContentParams
+): ContentResult => {
+  try {
+    return getContent(params);
+  } catch {
+    notFound();
+  }
+};

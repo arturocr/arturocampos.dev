@@ -24,7 +24,7 @@ pre[class*='language-'] {
 
 /* Code blocks */
 pre[class*='language-'] {
-  @apply p-4 my-4 overflow-auto rounded-md;
+  @apply p-4 my-6 overflow-auto text-base leading-6 rounded-md;
 }
 
 :not(pre) > code[class*='language-'],

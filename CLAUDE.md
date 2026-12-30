@@ -104,7 +104,7 @@ Translations are key-value pairs in `i18n/strings.ts`. `lib/util.ts` provides `g
 
 ### Component Boundaries
 
-Server components (accept `locale` prop): `Header`, `Footer`, `DonateButton`, `ReadMore`, `BlogPost`, `Disclaimer`
+Server components (accept `locale` prop): `Header`, `Footer`, `DonateButton`, `BlogPost` (layouts: `feature`, `card`, `row`), `Disclaimer`
 
 Client components (`'use client'`): `NavLinks`, `ActiveLink`, `LanguageSelector`, `Calculator`, `Vimeo`, `YouTube`, `ViewsCounter`, `Analytics`, `Pagination`
 

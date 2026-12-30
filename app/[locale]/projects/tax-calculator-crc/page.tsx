@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
 
 import AdUnit from '@/components/ad-unit';
+import Breadcrumbs from '@/components/breadcrumbs';
 import DonateButton from '@/components/donate-button';
 import Heading from '@/components/heading';
 import PostViews from '@/components/post-views';
@@ -57,20 +57,16 @@ export default async function TaxCalculatorPage({
 
   return (
     <>
-      <div className='flex overflow-hidden items-center px-2 py-1 mb-4 space-x-1 text-xs font-medium text-gray-600 uppercase bg-gray-100 rounded-md border border-gray-300'>
-        <Link href={homePath} className='inline-flex items-center'>
-          {t('home')}
-        </Link>
-        <span>/</span>
-        <Link href={projectsPath} className='inline-flex items-center'>
-          {t('projects')}
-        </Link>
-        <span>/</span>
-        <span className='truncate'>{t('calculator')}</span>
-      </div>
+      <Breadcrumbs
+        label={t('breadcrumbs')}
+        links={[
+          { href: homePath, label: t('home') },
+          { href: projectsPath, label: t('projects') },
+        ]}
+      />
       <section>
         <Heading>{t('calculator')}</Heading>
-        <div className='flex justify-end my-2 text-sm text-gray-600'>
+        <div className='mt-3 text-sm text-gray-600'>
           <PostViews
             path={getLocalizedPath(locale, '/projects/tax-calculator-crc')}
           />

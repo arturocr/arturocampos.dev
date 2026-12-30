@@ -13,7 +13,7 @@ const Tracts = ({ tracts }: TractsProps) => {
 
   return (
     <table className='w-full my-8 leading-tight table-auto'>
-      <caption className='text-2xl font-semibold leading-relaxed text-left'>
+      <caption className='text-2xl font-bold leading-relaxed text-left text-primary'>
         {t('tracts')}*
       </caption>
       <tbody>
@@ -25,11 +25,11 @@ const Tracts = ({ tracts }: TractsProps) => {
               tract.deductible > 0 && 'bg-prism-regex/10'
             )}
           >
-            <td className='py-2 text-right'>
+            <td className='py-3 pl-2 text-left'>
               {tract.from ? (
                 <>
                   {t('from')}{' '}
-                  <span className='inline-block p-1 my-px font-mono bg-gray-200 rounded'>
+                  <span className='font-mono whitespace-nowrap'>
                     {currencyFormatter(tract.from)}
                   </span>
                 </>
@@ -39,7 +39,7 @@ const Tracts = ({ tracts }: TractsProps) => {
                   <span className={clsx(!tract.from && 'capitalize')}>
                     {t('up-to')}
                   </span>{' '}
-                  <span className='inline-block p-1 my-px font-mono bg-gray-200 rounded'>
+                  <span className='font-mono whitespace-nowrap'>
                     {currencyFormatter(tract.to)}
                   </span>
                 </>

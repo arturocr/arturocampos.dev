@@ -50,77 +50,82 @@ const Calculator = ({ config, salaryCurrencies, tracts }: CalculatorProps) => {
 
   return (
     <>
-      <div className='flex flex-col my-4 space-y-3 sm:flex-row sm:space-x-5 sm:space-y-0'>
-        <NumberField
-          addon={
-            <CurrencySelect
-              currencies={salaryCurrencies}
-              onChange={setSalaryCurrency}
-              value={salaryCurrency}
+      <div className='grid gap-8 my-6 md:grid-cols-2 md:items-start'>
+        <div>
+          <div className='space-y-3'>
+            <NumberField
+              addon={
+                <CurrencySelect
+                  currencies={salaryCurrencies}
+                  onChange={setSalaryCurrency}
+                  value={salaryCurrency}
+                />
+              }
+              error={t('invalid-salary')}
+              id='salary'
+              label={t('your-salary')}
+              onChange={setSalaryInput}
+              symbol={getCurrencySymbol(salaryCurrency)}
+              value={salaryInput}
             />
-          }
-          error={t('invalid-salary')}
-          id='salary'
-          label={t('your-salary')}
-          onChange={setSalaryInput}
-          symbol={getCurrencySymbol(salaryCurrency)}
-          value={salaryInput}
-        />
-        <NumberField
-          className={isInColones ? 'hidden sm:block sm:invisible' : undefined}
-          error={t('invalid-exchange-rate')}
-          id='exchangeRate'
-          isValid={value => parseAmount(value) > 0}
-          label={t('exchange-rate')}
-          onChange={setRateInput}
-          symbol={getCurrencySymbol('CRC')}
-          value={rateInput ?? (fetchedRate ? String(fetchedRate) : '')}
-        />
-      </div>
-      <div aria-live='polite'>
-        {isRateUnavailable && (
-          <p className='p-3 my-4 text-sm text-red-700 border border-red-600 rounded-md'>
-            {t('exchange-rate-unavailable')}
-          </p>
-        )}
-      </div>
-      <fieldset className='my-4'>
-        <legend className='text-sm font-medium text-gray-700'>
-          {t('family-credits')}
-        </legend>
-        <div className='flex flex-col mt-2 space-y-3 sm:flex-row sm:space-x-5 sm:space-y-0'>
-          <NumberField
-            error={t('invalid-children')}
-            hint={`${currencyFormatter(config.taxCredits.child)} ${t('credit-per-child')}`}
-            id='children'
-            label={t('children')}
-            onChange={setChildrenInput}
-            placeholder='0'
-            step='1'
-            value={childrenInput}
-          />
-          <div className='flex-1 sm:pt-6'>
-            <label className='inline-flex items-center py-2 text-sm text-gray-700'>
-              <input
-                checked={hasSpouse}
-                className='mr-2 border-gray-300 rounded text-secondary focus:ring-secondary'
-                name='spouse'
-                onChange={e => setHasSpouse(e.target.checked)}
-                type='checkbox'
-              />
-              {t('spouse')} ({currencyFormatter(config.taxCredits.spouse)}{' '}
-              {t('per-month')})
-            </label>
+            <NumberField
+              className={isInColones ? 'hidden' : undefined}
+              error={t('invalid-exchange-rate')}
+              id='exchangeRate'
+              isValid={value => parseAmount(value) > 0}
+              label={t('exchange-rate')}
+              onChange={setRateInput}
+              symbol={getCurrencySymbol('CRC')}
+              value={rateInput ?? (fetchedRate ? String(fetchedRate) : '')}
+            />
           </div>
+          <div aria-live='polite'>
+            {isRateUnavailable && (
+              <p className='p-3 my-4 text-sm text-red-700 border border-red-600 rounded-md'>
+                {t('exchange-rate-unavailable')}
+              </p>
+            )}
+          </div>
+          <fieldset className='mt-6'>
+            <legend className='text-sm font-medium text-gray-700'>
+              {t('family-credits')}
+            </legend>
+            <div className='mt-2 space-y-2'>
+              <NumberField
+                error={t('invalid-children')}
+                hint={`${currencyFormatter(config.taxCredits.child)} ${t('credit-per-child')}`}
+                id='children'
+                label={t('children')}
+                onChange={setChildrenInput}
+                placeholder='0'
+                step='1'
+                value={childrenInput}
+              />
+              <div>
+                <label className='inline-flex items-center py-2 text-sm text-gray-700'>
+                  <input
+                    checked={hasSpouse}
+                    className='mr-2 border-gray-300 rounded text-secondary focus:ring-secondary'
+                    id='spouse'
+                    name='spouse'
+                    onChange={e => setHasSpouse(e.target.checked)}
+                    type='checkbox'
+                  />
+                  {t('spouse')} ({currencyFormatter(config.taxCredits.spouse)}{' '}
+                  {t('per-month')})
+                </label>
+              </div>
+            </div>
+          </fieldset>
         </div>
-      </fieldset>
+        <Sidebar
+          deductions={deductions}
+          salary={salary}
+          showFamilyCredits={hasSpouse || parseAmount(childrenInput) >= 1}
+          socialSecurityTax={config.socialSecurityTax}
+        />
+      </div>
       <Tracts tracts={deductions.tracts} />
-      <Sidebar
-        deductions={deductions}
-        salary={salary}
-        showFamilyCredits={hasSpouse || parseAmount(childrenInput) >= 1}
-        socialSecurityTax={config.socialSecurityTax}
-      />
     </>
   );
 };

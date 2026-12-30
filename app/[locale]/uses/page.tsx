@@ -52,7 +52,7 @@ export default async function UsesPage({
   return (
     <>
       <Heading>{frontMatter.title}</Heading>
-      <div className='flex justify-end my-2 text-sm text-gray-600'>
+      <div className='mt-3 text-sm text-gray-600'>
         <PostViews path={getLocalizedPath(locale, '/uses')} />
       </div>
       <div>

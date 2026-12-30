@@ -45,16 +45,28 @@ const InlineCode = (props: ComponentPropsWithoutRef<'code'>) => (
 
 const MDXComponents = {
   h1: (props: ComponentPropsWithoutRef<'h1'>) => (
-    <h1 className='mt-5 mb-3 text-3xl font-extrabold leading-snug' {...props} />
+    <h1
+      className='mt-12 mb-4 text-3xl font-extrabold leading-snug text-primary'
+      {...props}
+    />
   ),
   h2: (props: ComponentPropsWithoutRef<'h2'>) => (
-    <h2 className='mt-4 mb-3 text-2xl font-bold leading-tight' {...props} />
+    <h2
+      className='mt-10 mb-3 text-2xl font-bold leading-tight text-primary md:text-[1.75rem]'
+      {...props}
+    />
   ),
   h3: (props: ComponentPropsWithoutRef<'h3'>) => (
-    <h3 className='mt-3 mb-2 text-xl font-semibold' {...props} />
+    <h3
+      className='mt-8 mb-2 text-xl font-semibold leading-snug text-primary'
+      {...props}
+    />
   ),
   h4: (props: ComponentPropsWithoutRef<'h4'>) => (
-    <h4 className='my-2 text-lg font-medium' {...props} />
+    <h4 className='mt-6 mb-2 text-lg font-medium text-primary' {...props} />
+  ),
+  hr: (props: ComponentPropsWithoutRef<'hr'>) => (
+    <hr className='my-10' {...props} />
   ),
   inlineCode: InlineCode,
   kbd: InlineCode,
@@ -78,7 +90,10 @@ const MDXComponents = {
     />
   ),
   table: (props: ComponentPropsWithoutRef<'table'>) => (
-    <table className='w-full my-4 border-collapse table-auto' {...props} />
+    <table
+      className='w-full my-6 text-base border-collapse table-auto'
+      {...props}
+    />
   ),
   tr: (props: ComponentPropsWithoutRef<'tr'>) => (
     <tr className='border-b border-gray-200 last:border-b-0' {...props} />

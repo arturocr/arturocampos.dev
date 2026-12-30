@@ -1,9 +1,8 @@
 import Image from 'next/image';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 
+import Breadcrumbs from '@/components/breadcrumbs';
 import GiscusComments from '@/components/giscus-comments';
 import Heading from '@/components/heading';
 import MDXComponents from '@/components/mdx-components';
@@ -13,7 +12,7 @@ import Vimeo from '@/components/vimeo';
 import YouTube from '@/components/youtube';
 import { getTranslation } from '@/i18n/getTranslation';
 import { ogImage, siteBaseUrl } from '@/lib/constants';
-import { getAllPostSlugs, getContent } from '@/lib/content';
+import { getAllPostSlugs, getContentOrNotFound } from '@/lib/content';
 import { mdxOptions } from '@/lib/mdx';
 import { getLocalizedPath } from '@/lib/util';
 
@@ -27,7 +26,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const { frontMatter } = getContent({ slug, locale, type: 'posts' });
+  const { frontMatter } = getContentOrNotFound({
+    slug,
+    locale,
+    type: 'posts',
+  });
   const path = getLocalizedPath(locale, `/blog/${slug}`);
   const url = `${siteBaseUrl}${path}`;
   const featuredImage = frontMatter.image
@@ -58,53 +61,48 @@ export default async function PostPage({
   const { locale, slug } = await params;
   const { t } = getTranslation(locale);
 
-  let content: string;
-  let frontMatter: ReturnType<typeof getContent>['frontMatter'];
-  try {
-    ({ content, frontMatter } = getContent({ slug, locale, type: 'posts' }));
-  } catch {
-    notFound();
-  }
+  const { content, frontMatter } = getContentOrNotFound({
+    slug,
+    locale,
+    type: 'posts',
+  });
 
   const homePath = getLocalizedPath(locale, '/');
   const blogPath = getLocalizedPath(locale, '/blog');
-  const { image: imagePath } = frontMatter!;
+  const { image: imagePath } = frontMatter;
 
   return (
     <>
-      <div className='flex items-center px-2 py-1 mb-4 space-x-1 overflow-hidden text-xs font-medium text-gray-600 uppercase bg-gray-100 border border-gray-300 rounded-md'>
-        <Link href={homePath} className='inline-flex items-center'>
-          {t('home')}
-        </Link>
-        <span>/</span>
-        <Link href={blogPath} className='inline-flex items-center'>
-          {t('blog')}
-        </Link>
-        <span>/</span>
-        <span className='truncate'>{frontMatter!.title}</span>
-      </div>
+      <Breadcrumbs
+        label={t('breadcrumbs')}
+        links={[
+          { href: homePath, label: t('home') },
+          { href: blogPath, label: t('blog') },
+        ]}
+      />
       <article>
-        <Heading>{frontMatter!.title}</Heading>
-        <div className='flex justify-between my-2 text-sm text-gray-600'>
-          <PublishedDate date={frontMatter!.date} locale={locale} />
+        <Heading>{frontMatter.title}</Heading>
+        <div className='flex flex-wrap mt-3 text-sm text-gray-600 gap-x-4'>
+          <PublishedDate date={frontMatter.date} locale={locale} />
           <PostViews path={getLocalizedPath(locale, `/blog/${slug}`)} />
         </div>
         {imagePath ? (
-          <div className='block mx-auto my-3 max-w-media'>
+          <div className='block mx-auto mt-6 max-w-media'>
             <Image
-              alt={frontMatter!.title}
-              className='rounded-md'
+              alt={frontMatter.title}
+              className='rounded-lg'
               height={1080}
-              priority
+              fetchPriority='high'
+              preload
               src={imagePath as string}
               style={{ width: '100%', height: 'auto' }}
               width={1920}
             />
           </div>
         ) : null}
-        <div>
+        <div className='mt-8 text-[1.0625rem] leading-[1.75] md:text-lg md:leading-[1.75]'>
           <MDXRemote
-            source={content!}
+            source={content}
             components={{
               ...MDXComponents,
               Image: Image as any,

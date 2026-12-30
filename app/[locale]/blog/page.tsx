@@ -55,13 +55,26 @@ export default async function BlogPage({
 
   return (
     <>
+      <Heading>{t('blog')}</Heading>
+      <p className='mt-3 max-w-prose text-pretty'>{t('blog-description')}.</p>
       {pagedPosts.length ? (
-        pagedPosts.map((post, index) => (
-          <BlogPost key={post.slug} index={index} post={post} locale={locale} />
-        ))
+        <div className='mt-8'>
+          {pagedPosts.map((post, index) => {
+            const isNewest = currentPage === 1 && index === 0;
+            return (
+              <BlogPost
+                className={isNewest ? 'mb-10' : 'py-6 border-t border-gray-200'}
+                key={post.slug}
+                layout={isNewest ? 'feature' : 'row'}
+                locale={locale}
+                post={post}
+                preloadImage={isNewest}
+              />
+            );
+          })}
+        </div>
       ) : (
         <>
-          <Heading>{t('blog')}</Heading>
           <p className='my-6'>{t('no-blog-posts')}</p>
           <p className='text-center text-7xl'>
             <span aria-label={t('sorry')} role='img'>

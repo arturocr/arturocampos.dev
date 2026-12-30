@@ -29,28 +29,45 @@ export default async function Projects({
   return (
     <>
       <Heading>{t('projects')}</Heading>
-      <div className='flex justify-end my-2 text-sm text-gray-600'>
+      <div className='mt-3 text-sm text-gray-600'>
         <PostViews path={getLocalizedPath(locale, '/projects')} />
       </div>
-      <section className='flex flex-wrap my-4'>
-        <article className='w-1/2 md:w-1/3'>
-          <Link
-            href={calcPath}
-            className='block p-4 m-1 font-bold leading-tight text-center transition-all border border-gray-200 rounded-md shadow-lg hover:shadow-xl'
-          >
-            <Image
-              alt={t('calculator')}
-              className='rounded-md'
-              height={1134}
-              priority
-              style={{ width: '100%', height: 'auto' }}
-              src='/images/calculator-logo.png'
-              width={1134}
-            />
+      <article className='p-6 mt-8 rounded-2xl bg-secondary/10 md:p-8'>
+        <h2 className='text-3xl font-bold leading-tight tracking-tight text-primary'>
+          <Link className='text-primary hover:text-link' href={calcPath}>
             {t('calculator')}
           </Link>
-        </article>
-      </section>
+        </h2>
+        <p className='mt-3 text-pretty'>{t('calculator-intro')}</p>
+        <p className='flex flex-wrap items-baseline mt-3 gap-x-4 gap-y-1'>
+          <Link
+            className='font-medium underline decoration-current text-link hover:text-primary'
+            href={calcPath}
+          >
+            {t('open-calculator')}
+          </Link>
+          <span className='text-sm text-gray-600'>
+            <PostViews path={calcPath} />
+          </span>
+        </p>
+        <Image
+          alt={t('calculator-screenshot-alt')}
+          // Phones only have room for the result, on the right of the image
+          className='object-cover object-right w-full h-auto mt-6 rounded-lg aspect-[8/7] md:aspect-auto'
+          fetchPriority='high'
+          height={706}
+          preload
+          sizes='(min-width: 700px) 704px, 200vw'
+          src={`/images/projects/tax-calculator-${locale}.png`}
+          width={1600}
+        />
+      </article>
+      <article className='px-6 mt-10 md:px-8'>
+        <h2 className='text-2xl font-bold leading-tight tracking-tight text-primary'>
+          Irazu
+        </h2>
+        <p className='mt-3 text-pretty'>{t('irazu-description')}</p>
+      </article>
     </>
   );
 }
