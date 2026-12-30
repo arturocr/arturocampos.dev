@@ -51,6 +51,7 @@ const LangStrings: Record<string, Record<string, string>> = {
     'not-found-content':
       "This page doesn't exist, or it has moved. You could try one of these instead:",
     'not-found-heading': 'Page not found',
+    'not-found-joke': 'This page lost a wheel',
     'open-calculator': 'Open the calculator',
     pages: 'Pages',
     'per-month': 'a month',
@@ -128,6 +129,7 @@ const LangStrings: Record<string, Record<string, string>> = {
     'not-found-content':
       'Esta página no existe o cambió de dirección. Puede probar con una de estas:',
     'not-found-heading': 'Página no encontrada',
+    'not-found-joke': 'A esta página se le salió una rueda',
     'open-calculator': 'Abrir la calculadora',
     pages: 'Páginas',
     'per-month': 'mensuales',

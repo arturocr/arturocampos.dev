@@ -39,6 +39,61 @@
 
   /* Stroke widths */
   --stroke-width-4: 4;
+
+  /* Animations (404 page). They end in the element's own styles. */
+  --animate-fork-drop: fork-drop 500ms 700ms backwards;
+  --animate-wheel-hop: wheel-hop 1200ms 700ms backwards;
+  --animate-wheel-roll: wheel-roll 2200ms cubic-bezier(0.2, 0.6, 0.4, 1) 600ms
+    backwards;
+  --animate-trail: trail 600ms 1700ms backwards;
+
+  @keyframes trail {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fork-drop {
+    0% {
+      rotate: 0deg;
+      animation-timing-function: ease-in;
+    }
+    55% {
+      rotate: 16.5deg;
+      animation-timing-function: ease-out;
+    }
+    75% {
+      rotate: 13deg;
+      animation-timing-function: ease-in;
+    }
+  }
+  @keyframes wheel-hop {
+    0%,
+    50%,
+    82%,
+    100% {
+      translate: 0 0;
+      animation-timing-function: ease-out;
+    }
+    25% {
+      translate: 0 -45px;
+      animation-timing-function: ease-in;
+    }
+    66% {
+      translate: 0 -20px;
+      animation-timing-function: ease-in;
+    }
+    91% {
+      translate: 0 -7px;
+      animation-timing-function: ease-in;
+    }
+  }
+  /* From the fork to where it stops: 251px on a 55px radius is 261 degrees */
+  @keyframes wheel-roll {
+    from {
+      translate: -251px 0;
+      rotate: -261deg;
+    }
+  }
 }
 
 @utility max-w-media {
