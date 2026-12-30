@@ -17,6 +17,8 @@ const AdUnit = ({ slot }: AdUnitProps) => {
   const publisherId = process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID;
 
   useEffect(() => {
+    // Render only on the client to avoid a hydration mismatch.
+    // oxlint-disable-next-line react/set-state-in-effect
     setMounted(true);
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
