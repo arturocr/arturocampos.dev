@@ -20,6 +20,11 @@ module.exports = {
         permanent: true,
       },
       {
+        source: '/calculator',
+        destination: '/projects/tax-calculator-crc',
+        permanent: true,
+      },
+      {
         source: '/calculadora-deducciones',
         destination: '/es/projects/tax-calculator-crc',
         permanent: true,
