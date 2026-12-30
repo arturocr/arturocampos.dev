@@ -74,10 +74,10 @@ export default async function Home({
           width={800}
         />
         <div>
-          <h1 className='text-5xl font-extrabold leading-none tracking-tight text-primary md:text-6xl'>
+          <h1 className='text-4xl font-extrabold leading-none tracking-tight text-primary md:text-5xl'>
             {frontMatter.title}
           </h1>
-          <div className='mt-5 [&>p:first-child]:text-xl [&>p:first-child]:leading-relaxed'>
+          <div className='mt-5 text-pretty [&>p:first-child]:text-xl [&>p:first-child]:leading-relaxed'>
             <MDXRemote
               source={content}
               components={MDXComponents}
