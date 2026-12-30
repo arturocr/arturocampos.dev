@@ -4,7 +4,7 @@ title: 'ky: el wrapper de fetch que no sabías que necesitabas'
 slug: ky-http-client
 date: '2026-04-08T11:23:00-06:00'
 description: ky es un cliente HTTP pequeño y elegante construido sobre la Fetch API que agrega reintentos, timeouts, hooks y manejo de errores sensato sin el peso de Axios.
-image: /images/blog/ky.png
+image: /images/blog/ky.jpg
 ---
 
 El 31 de marzo de 2026, el paquete npm de Axios — el cliente HTTP con aproximadamente 100 millones de descargas semanales — fue [comprometido en un ataque a la cadena de suministro](https://thehackernews.com/2026/03/axios-supply-chain-attack-pushes-cross.html). Las versiones maliciosas 1.14.1 y 0.30.4 fueron publicadas bajo el tag `latest`, lo que significa que cualquiera que ejecutara `npm install axios` o un `npm update` de rutina ese día recibió silenciosamente un troyano de acceso remoto (RAT 🐀) multiplataforma dirigido a macOS, Windows y Linux. El ataque fue posteriormente [atribuido a un actor estatal norcoreano](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package) conocido como Sapphire Sleet. Las versiones seguras son la 1.14.0 y la 0.30.3 o anteriores.
