@@ -8,7 +8,8 @@ import PostViews from '@/components/post-views';
 import Vimeo from '@/components/vimeo';
 import YouTube from '@/components/youtube';
 import { getTranslation } from '@/i18n/getTranslation';
-import { ogImage, siteBaseUrl } from '@/lib/constants';
+import { getAlternates } from '@/lib/alternates';
+import { ogImage } from '@/lib/constants';
 import { getContent } from '@/lib/content';
 import { mdxOptions } from '@/lib/mdx';
 import { getLocalizedPath } from '@/lib/util';
@@ -21,17 +22,16 @@ export async function generateMetadata({
   const { locale } = await params;
   const { t } = getTranslation(locale);
   const { frontMatter } = getContent({ slug: 'uses', locale, type: 'content' });
-  const path = getLocalizedPath(locale, '/uses');
-  const url = `${siteBaseUrl}${path}`;
+  const alternates = getAlternates(locale, '/uses');
   return {
     title: t('uses'),
     description: frontMatter.description,
-    alternates: { canonical: url },
+    alternates,
     openGraph: {
       title: `${t('uses')} - Arturo Campos`,
       description: frontMatter.description,
       images: [ogImage],
-      url,
+      url: alternates.canonical,
       locale,
     },
   };

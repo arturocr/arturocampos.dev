@@ -8,6 +8,7 @@ import PostViews from '@/components/post-views';
 import Calculator from '@/components/tax-calculator';
 import Disclaimer from '@/components/tax-calculator/disclaimer';
 import { getTranslation } from '@/i18n/getTranslation';
+import { getAlternates } from '@/lib/alternates';
 import { siteBaseUrl } from '@/lib/constants';
 import { getData } from '@/lib/content';
 import { getLocalizedPath } from '@/lib/util';
@@ -22,16 +23,15 @@ export async function generateMetadata({
   const { t } = getTranslation(locale);
   const pageTitle = `${t('calculator')} - Arturo Campos`;
   const description = t('calculator-description');
-  const path = getLocalizedPath(locale, '/projects/tax-calculator-crc');
-  const url = `${siteBaseUrl}${path}`;
+  const alternates = getAlternates(locale, '/projects/tax-calculator-crc');
   return {
     title: t('calculator'),
     description,
-    alternates: { canonical: url },
+    alternates,
     openGraph: {
       title: pageTitle,
       description,
-      url,
+      url: alternates.canonical,
       locale,
       images: [
         { url: `${siteBaseUrl}/images/calculator-og.png`, alt: pageTitle },

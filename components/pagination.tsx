@@ -1,28 +1,43 @@
-'use client';
-
-import { useRouter } from 'next/navigation';
+import clsx from 'clsx';
+import Link from 'next/link';
 
 interface PaginationProps {
   currentPage: number;
+  label: string;
   numPages: number;
+  path: string;
 }
 
-export default function Pagination({ currentPage, numPages }: PaginationProps) {
-  const router = useRouter();
-
+const Pagination = ({
+  currentPage,
+  label,
+  numPages,
+  path,
+}: PaginationProps) => {
   if (numPages <= 1) return null;
 
   return (
-    <div className='pagination'>
-      {Array.from({ length: numPages }, (_, i) => (
-        <button
-          key={`pagination-number${i + 1}`}
-          onClick={() => router.push(`?page=${i + 1}`)}
-          className={currentPage === i + 1 ? 'active' : ''}
+    <nav
+      aria-label={label}
+      className='flex flex-wrap justify-center gap-2 pt-8 border-t border-gray-200'
+    >
+      {Array.from({ length: numPages }, (_, i) => i + 1).map(page => (
+        <Link
+          aria-current={page === currentPage ? 'page' : undefined}
+          className={clsx(
+            'flex items-center justify-center rounded-lg min-w-11 h-11 px-3 font-medium tabular-nums transition-colors',
+            page === currentPage
+              ? 'text-white bg-primary hover:text-white'
+              : 'text-primary hover:text-primary hover:bg-secondary/10'
+          )}
+          href={page === 1 ? path : `${path}?page=${page}`}
+          key={page}
         >
-          {i + 1}
-        </button>
+          {page}
+        </Link>
       ))}
-    </div>
+    </nav>
   );
-}
+};
+
+export default Pagination;

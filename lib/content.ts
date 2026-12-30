@@ -82,6 +82,12 @@ export const getAllPostSlugs = (): { locale: string; slug: string }[] => {
   }));
 };
 
+// Returns the languages a post is available in
+export const getPostLocales = (slug: string): string[] =>
+  getAllPostSlugs()
+    .filter(post => post.slug === slug)
+    .map(post => post.locale);
+
 // Return the raw content and front matter of a file given a slug,
 // a locale and a type ('content' or 'posts')
 export const getContent = cache(

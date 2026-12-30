@@ -5,6 +5,8 @@ import type { Metadata } from 'next';
 import Heading from '@/components/heading';
 import PostViews from '@/components/post-views';
 import { getTranslation } from '@/i18n/getTranslation';
+import { getAlternates } from '@/lib/alternates';
+import { ogImage } from '@/lib/constants';
 import { getLocalizedPath } from '@/lib/util';
 
 export async function generateMetadata({
@@ -14,7 +16,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const { t } = getTranslation(locale);
-  return { title: t('projects') };
+  const alternates = getAlternates(locale, '/projects');
+  const description = t('projects-description');
+
+  return {
+    title: t('projects'),
+    description,
+    alternates,
+    openGraph: {
+      title: `${t('projects')} - Arturo Campos`,
+      description,
+      images: [ogImage],
+      locale,
+      url: alternates.canonical,
+    },
+  };
 }
 
 export default async function Projects({

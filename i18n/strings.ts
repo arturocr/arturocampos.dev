@@ -22,8 +22,6 @@ const LangStrings: Record<string, Record<string, string>> = {
     donate: 'Donate with',
     'donation-prose':
       "If you've found this little project useful, it wouldn't hurt to consider a small donation, I always need to buy more coffee.",
-    'error-content': 'Oops something went wrong',
-    'error-heading': 'Error',
     'exchange-rate': 'Exchange rate',
     'exchange-rate-unavailable':
       "Today's exchange rate isn't available. Enter one to see your results.",
@@ -50,11 +48,17 @@ const LangStrings: Record<string, Record<string, string>> = {
     'latest-posts': 'Latest posts in the blog',
     'no-blog-posts':
       "I haven't written any posts yet. Please check again soon.",
+    'not-found-content':
+      "This page doesn't exist, or it has moved. You could try one of these instead:",
+    'not-found-heading': 'Page not found',
     'open-calculator': 'Open the calculator',
+    pages: 'Pages',
     'per-month': 'a month',
     'percentage-retained': 'Percentage Retained',
     'photo-alt': 'Portrait of Arturo Campos',
     projects: 'Projects',
+    'projects-description':
+      'Projects by Arturo Campos, including a calculator that shows what gets deducted from a salary in Costa Rica',
     resume: 'Resume',
     slogan: 'Arturo Campos - Web Development & Technology Blog',
     sorry: 'Sorry',
@@ -94,8 +98,6 @@ const LangStrings: Record<string, Record<string, string>> = {
     donate: 'Donar con',
     'donation-prose':
       'Si este pequeño proyecto le ha parecido útil, no estaría de más considerar una donación, siempre es necesario comprar más café.',
-    'error-content': 'Algo salió mal',
-    'error-heading': 'Error',
     'exchange-rate': 'Tipo de cambio',
     'exchange-rate-unavailable':
       'El tipo de cambio de hoy no está disponible. Ingrese uno para ver los resultados.',
@@ -122,11 +124,17 @@ const LangStrings: Record<string, Record<string, string>> = {
     'latest-posts': 'Últimos posts en el blog',
     'no-blog-posts':
       'Aún no he escrito ningún artículo. Por favor revisa de nuevo pronto.',
+    'not-found-content':
+      'Esta página no existe o cambió de dirección. Puede probar con una de estas:',
+    'not-found-heading': 'Página no encontrada',
     'open-calculator': 'Abrir la calculadora',
+    pages: 'Páginas',
     'per-month': 'mensuales',
     'percentage-retained': 'Porcentaje Retenido',
     'photo-alt': 'Retrato de Arturo Campos',
     projects: 'Proyectos',
+    'projects-description':
+      'Proyectos de Arturo Campos, como una calculadora que muestra qué se le rebaja a un salario en Costa Rica',
     resume: 'Currículo',
     slogan: 'Arturo Campos - Blog de Desarrollo Web y Tecnología',
     sorry: 'Lo siento',

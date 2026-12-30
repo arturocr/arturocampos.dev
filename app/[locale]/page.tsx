@@ -8,7 +8,8 @@ import MDXComponents from '@/components/mdx-components';
 import PostViews from '@/components/post-views';
 import SalaryPreview from '@/components/tax-calculator/salary-preview';
 import { getTranslation } from '@/i18n/getTranslation';
-import { ogImage, siteBaseUrl } from '@/lib/constants';
+import { getAlternates } from '@/lib/alternates';
+import { ogImage } from '@/lib/constants';
 import {
   getContentOrNotFound,
   getData,
@@ -29,16 +30,15 @@ export async function generateMetadata({
     locale,
     type: 'content',
   });
-  const path = getLocalizedPath(locale, '/');
-  const url = `${siteBaseUrl}${path}`;
+  const alternates = getAlternates(locale, '/');
   return {
     description: frontMatter.description,
-    alternates: { canonical: url },
+    alternates,
     openGraph: {
       description: frontMatter.description,
       images: [ogImage],
       locale,
-      url,
+      url: alternates.canonical,
     },
   };
 }

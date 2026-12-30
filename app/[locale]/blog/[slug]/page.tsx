@@ -11,8 +11,13 @@ import PublishedDate from '@/components/published-date';
 import Vimeo from '@/components/vimeo';
 import YouTube from '@/components/youtube';
 import { getTranslation } from '@/i18n/getTranslation';
+import { getAlternates } from '@/lib/alternates';
 import { ogImage, siteBaseUrl } from '@/lib/constants';
-import { getAllPostSlugs, getContentOrNotFound } from '@/lib/content';
+import {
+  getAllPostSlugs,
+  getContentOrNotFound,
+  getPostLocales,
+} from '@/lib/content';
 import { mdxOptions } from '@/lib/mdx';
 import { getLocalizedPath } from '@/lib/util';
 
@@ -31,8 +36,11 @@ export async function generateMetadata({
     locale,
     type: 'posts',
   });
-  const path = getLocalizedPath(locale, `/blog/${slug}`);
-  const url = `${siteBaseUrl}${path}`;
+  const alternates = getAlternates(
+    locale,
+    `/blog/${slug}`,
+    getPostLocales(slug)
+  );
   const featuredImage = frontMatter.image
     ? `${siteBaseUrl}${frontMatter.image}`
     : `${siteBaseUrl}${ogImage.url}`;
@@ -40,10 +48,10 @@ export async function generateMetadata({
   return {
     title: frontMatter.title,
     description: frontMatter.description,
-    alternates: { canonical: url },
+    alternates,
     openGraph: {
       type: 'article',
-      url,
+      url: alternates.canonical,
       title: frontMatter.title,
       description: frontMatter.description,
       locale,
