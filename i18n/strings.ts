@@ -11,6 +11,8 @@ const LangStrings: Record<string, Record<string, string>> = {
       'Tax Calculator tool that explains salary deductions in Costa Rica',
     'calculator-disclaimer':
       'All the information you enter in this app is completely confidential, so respecting your privacy, no data is stored or shared with others. The only purpose behind this tool is to make it easier and understandable the tax calculation on your salary on a monthly basis',
+    'calculator-intro':
+      'A tool I built to show what gets deducted from a salary in Costa Rica, and why.',
     ccss: 'CCSS',
     children: 'Children',
     coffee: 'Coffee',
@@ -28,6 +30,7 @@ const LangStrings: Record<string, Record<string, string>> = {
     'exchange-rate-unavailable-preview':
       "Today's exchange rate isn't available. Try an amount in colones.",
     'family-credits': 'Family Tax Credits',
+    'featured-project': 'Featured project',
     from: 'From',
     'full-breakdown': 'See the full breakdown',
     'gross-salary': 'Gross Salary',
@@ -80,6 +83,8 @@ const LangStrings: Record<string, Record<string, string>> = {
       'Herramienta que facilita el cálculo de las deducciones salariales en Costa Rica',
     'calculator-disclaimer':
       'Toda información ingresada en esta herramienta es completamente confidencial, por lo tanto, y en respeto a la privacidad, ningún dato es almacenado ni compartido con terceros. El único propósito real detrás de este sitio es facilitar y entender el cálculo de las deducciones que se hacen sobre su salario mes a mes',
+    'calculator-intro':
+      'Una herramienta que creé para mostrar qué se le rebaja a un salario en Costa Rica y por qué.',
     ccss: 'CCSS',
     children: 'Hijos',
     coffee: 'Café',
@@ -97,6 +102,7 @@ const LangStrings: Record<string, Record<string, string>> = {
     'exchange-rate-unavailable-preview':
       'El tipo de cambio de hoy no está disponible. Pruebe con un monto en colones.',
     'family-credits': 'Créditos Fiscales Familiares',
+    'featured-project': 'Proyecto destacado',
     from: 'Sobre el excedente de',
     'full-breakdown': 'Ver el desglose completo',
     'gross-salary': 'Salario Bruto',

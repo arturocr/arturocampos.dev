@@ -91,13 +91,16 @@ export default async function Home({
         className='grid gap-8 p-6 mt-12 rounded-2xl bg-secondary/10 md:grid-cols-2 md:gap-12 md:p-8'
       >
         <div>
+          <p className='mb-1 text-sm font-medium text-gray-600'>
+            {t('featured-project')}
+          </p>
           <h2
             className='text-3xl font-bold leading-tight tracking-tight text-primary'
             id='calculator-heading'
           >
             {t('calculator')}
           </h2>
-          <p className='mt-3'>{t('calculator-description')}.</p>
+          <p className='mt-3 text-pretty'>{t('calculator-intro')}</p>
           <p className='mt-5'>
             <Link
               className='font-medium underline decoration-current text-link hover:text-primary'
