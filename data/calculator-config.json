@@ -13,38 +13,42 @@
     {
       "id": "tract1",
       "from": 0,
-      "to": 918000,
+      "to": 923000,
       "percentage": 0
     },
     {
       "id": "tract2",
-      "from": 918000,
-      "to": 1347000,
+      "from": 923000,
+      "to": 1354000,
       "percentage": 10
     },
     {
       "id": "tract3",
-      "from": 1347000,
-      "to": 2364000,
+      "from": 1354000,
+      "to": 2377000,
       "percentage": 15
     },
     {
       "id": "tract4",
-      "from": 2364000,
-      "to": 4727000,
+      "from": 2377000,
+      "to": 4753000,
       "percentage": 20
     },
     {
       "id": "tract5",
-      "from": 4727000,
+      "from": 4753000,
       "to": null,
       "percentage": 25
     }
   ],
   "config": {
-    "periodBegins": "2026-01-01T00:00:00-06:00",
-    "periodEnds": "2026-12-31T11:59:59-06:00",
+    "periodBegins": "2027-01-01T00:00:00-06:00",
+    "periodEnds": "2027-12-31T11:59:59-06:00",
     "socialSecurityTax": 10.83,
-    "sourceLink": "https://www.monumental.co.cr/2025/12/07/salarios-superiores-a-los-%C2%A2918-000-pagaran-impuesto-sobre-la-renta-en-2026/"
+    "sourceLink": "https://www.larepublica.net/impuesto-sobre-la-renta-2027-vea-cuanto-le-tocara-pagar/",
+    "taxCredits": {
+      "child": 1720,
+      "spouse": 2600
+    }
   }
 }

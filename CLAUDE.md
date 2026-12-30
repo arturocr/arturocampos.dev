@@ -14,6 +14,7 @@ Personal website and blog for Arturo Campos (arturocampos.dev). Built with Next.
 - `pnpm lint:fix` - oxlint with auto-fix
 - `pnpm fmt` - Format all files with oxfmt
 - `pnpm fmt:check` - Check formatting without writing
+- `pnpm test` - Run unit tests (Node's built-in runner, `lib/**/*.test.ts`)
 
 ## Commit Conventions
 

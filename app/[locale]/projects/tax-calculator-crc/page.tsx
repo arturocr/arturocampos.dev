@@ -77,8 +77,8 @@ export default async function TaxCalculatorPage({
         </div>
         <p className='my-3'>{t('calculator-description')}.</p>
         <Calculator
+          config={config}
           salaryCurrencies={salaryCurrencies}
-          socialSecurityTax={config.socialSecurityTax}
           tracts={tracts}
         />
         <AdUnit slot={process.env.NEXT_PUBLIC_ADSENSE_CALCULATOR_SLOT!} />

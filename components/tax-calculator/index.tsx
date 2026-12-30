@@ -1,180 +1,147 @@
 'use client';
 
-import { useState, type ChangeEvent } from 'react';
-import clsx from 'clsx';
+import { useState } from 'react';
 import useSWR from 'swr';
 
 import useTranslation from '@/i18n/useTranslation';
 import fetcher from '@/lib/fetcher';
+import { getDeductions, parseAmount } from '@/lib/tax-calculator';
+import { currencyFormatter } from '@/lib/util';
+import NumberField from './number-field';
 import Sidebar from './sidebar';
 import Tracts from './tracts';
-import type {
-  SalaryCurrency,
-  Tract,
-  TractWithDeductible,
-  CalculatorState,
-} from '../../types';
+import type { CalculatorConfig, SalaryCurrency, Tract } from '../../types';
 
 interface CalculatorProps {
+  config: CalculatorConfig;
   salaryCurrencies: SalaryCurrency[];
-  socialSecurityTax: number;
   tracts: Tract[];
 }
 
-const Calculator = ({
-  salaryCurrencies,
-  socialSecurityTax,
-  tracts,
-}: CalculatorProps) => {
+const Calculator = ({ config, salaryCurrencies, tracts }: CalculatorProps) => {
   const { t } = useTranslation();
-  const [calculatorState, setCalculatorState] = useState<CalculatorState>({
-    exchangeRate: 0,
-    salary: 0,
-    salaryCurrency: salaryCurrencies[0].value,
-  });
+  const [salaryInput, setSalaryInput] = useState('');
+  const [salaryCurrency, setSalaryCurrency] = useState(
+    salaryCurrencies[0].value
+  );
+  // `null` until the user types a rate, so theirs always wins over the fetched one
+  const [rateInput, setRateInput] = useState<string | null>(null);
+  const [childrenInput, setChildrenInput] = useState('');
+  const [hasSpouse, setHasSpouse] = useState(false);
 
-  useSWR('https://tipodecambio.paginasweb.cr/api', fetcher, {
-    revalidateOnFocus: false,
-    onSuccess: data => {
-      setCalculatorState({
-        ...calculatorState,
-        exchangeRate: (data as { compra: number }).compra,
-      });
-    },
-  });
-
-  const calculatedSalary =
-    calculatorState.salaryCurrency === 'CRC'
-      ? calculatorState.salary || 0
-      : calculatorState.exchangeRate * (calculatorState.salary || 0);
-
-  const tractDeductible = (tract: Tract): number => {
-    let tractDiff = 0;
-    if (calculatedSalary < tract.from) {
-      tractDiff = 0;
-    } else if (tract.to !== null && calculatedSalary <= tract.to) {
-      tractDiff = calculatedSalary - tract.from;
-    } else if (tract.to !== null && calculatedSalary > tract.to) {
-      tractDiff = tract.to - tract.from;
-    } else if (calculatedSalary > tract.from && tract.to === null) {
-      tractDiff = calculatedSalary - tract.from;
-    }
-    return (tractDiff * tract.percentage) / 100;
-  };
-
-  const tractsWithDeductible: TractWithDeductible[] = tracts.map(tract => ({
-    ...tract,
-    deductible: tractDeductible(tract),
-  }));
-
-  const rentDeductions = tractsWithDeductible.reduce(
-    (acc, tract) => acc + tract.deductible,
-    0
+  const { data, error } = useSWR<{ compra: number }>(
+    'https://tipodecambio.paginasweb.cr/api',
+    fetcher,
+    { revalidateOnFocus: false }
   );
 
-  const getCurrencySymbol = (): string =>
-    salaryCurrencies.find(
-      currency => currency.value === calculatorState.salaryCurrency
-    )!.symbol;
+  const isInColones = salaryCurrency === 'CRC';
+  const fetchedRate = parseAmount(data?.compra);
+  const exchangeRate =
+    rateInput === null ? fetchedRate : parseAmount(rateInput);
+  const isRateUnavailable =
+    !isInColones &&
+    rateInput === null &&
+    fetchedRate === 0 &&
+    Boolean(data || error);
+
+  const salary = parseAmount(salaryInput) * (isInColones ? 1 : exchangeRate);
+  const deductions = getDeductions({
+    children: Math.floor(parseAmount(childrenInput)),
+    config,
+    hasSpouse,
+    salary,
+    tracts,
+  });
+
+  const getCurrencySymbol = (value: string): string =>
+    salaryCurrencies.find(currency => currency.value === value)?.symbol ?? '';
 
   return (
     <>
       <div className='flex flex-col my-4 space-y-3 sm:flex-row sm:space-x-5 sm:space-y-0'>
-        <div className='flex-1'>
-          <label
-            className='block text-sm font-medium text-gray-700'
-            htmlFor='salary'
-          >
-            {t('your-salary')}
-          </label>
-          <div className='relative mt-1 font-mono rounded-md shadow-sm'>
-            <div className='absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none'>
-              <span className='text-gray-500'>{getCurrencySymbol()}</span>
-            </div>
-            <input
-              className='block w-full pr-16 border-gray-300 rounded-md focus:ring-secondary focus:border-secondary pl-7'
-              id='salary'
-              min={0}
-              name='salary'
-              onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                setCalculatorState({
-                  ...calculatorState,
-                  salary: Math.abs(parseFloat(e.target.value)),
-                })
-              }
-              placeholder='0.00'
-              type='number'
-            />
+        <NumberField
+          addon={
             <div className='absolute inset-y-0 right-0 flex items-center'>
               <label htmlFor='currency' className='sr-only'>
-                Currency
+                {t('currency')}
               </label>
               <select
                 className='h-full py-0 pl-2 pr-8 text-gray-500 bg-transparent border-transparent rounded-md focus:ring-secondary focus:border-secondary'
-                defaultValue={calculatorState.salaryCurrency}
                 id='currency'
                 name='currency'
-                onChange={(e: ChangeEvent<HTMLSelectElement>) =>
-                  setCalculatorState({
-                    ...calculatorState,
-                    salaryCurrency: e.target.value,
-                  })
-                }
+                onChange={e => setSalaryCurrency(e.target.value)}
+                value={salaryCurrency}
               >
-                {salaryCurrencies.map(salaryCurrency => (
-                  <option
-                    key={salaryCurrency.value}
-                    value={salaryCurrency.value}
-                  >
-                    {salaryCurrency.value}
+                {salaryCurrencies.map(({ value }) => (
+                  <option key={value} value={value}>
+                    {value}
                   </option>
                 ))}
               </select>
             </div>
-          </div>
-        </div>
-        <div
-          className={clsx(
-            'flex-1 transition-opacity',
-            salaryCurrencies[1].value === calculatorState.salaryCurrency &&
-              'opacity-0 hidden sm:flex'
-          )}
-        >
-          <label
-            className='block text-sm font-medium text-gray-700'
-            htmlFor='exchangeRate'
-          >
-            {t('exchange-rate')}
-          </label>
-          <div className='relative mt-1 font-mono rounded-md shadow-sm'>
-            <div className='absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none'>
-              <span className='text-gray-500'>
-                {salaryCurrencies[1].symbol}
-              </span>
-            </div>
-            <input
-              className='block w-full pr-12 border-gray-300 rounded-md focus:ring-secondary focus:border-secondary pl-7'
-              defaultValue={calculatorState.exchangeRate || undefined}
-              id='exchangeRate'
-              min={0}
-              name='exchangeRate'
-              onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                setCalculatorState({
-                  ...calculatorState,
-                  exchangeRate: Math.abs(parseFloat(e.target.value)),
-                })
-              }
-              placeholder='0.00'
-              type='number'
-            />
-          </div>
-        </div>
+          }
+          error={t('invalid-salary')}
+          id='salary'
+          label={t('your-salary')}
+          onChange={setSalaryInput}
+          symbol={getCurrencySymbol(salaryCurrency)}
+          value={salaryInput}
+        />
+        <NumberField
+          className={isInColones ? 'hidden sm:block sm:invisible' : undefined}
+          error={t('invalid-exchange-rate')}
+          id='exchangeRate'
+          isValid={value => parseAmount(value) > 0}
+          label={t('exchange-rate')}
+          onChange={setRateInput}
+          symbol={getCurrencySymbol('CRC')}
+          value={rateInput ?? (fetchedRate ? String(fetchedRate) : '')}
+        />
       </div>
-      <Tracts tracts={tractsWithDeductible} />
+      <div aria-live='polite'>
+        {isRateUnavailable && (
+          <p className='p-3 my-4 text-sm text-red-700 border border-red-600 rounded-md'>
+            {t('exchange-rate-unavailable')}
+          </p>
+        )}
+      </div>
+      <fieldset className='my-4'>
+        <legend className='text-sm font-medium text-gray-700'>
+          {t('family-credits')}
+        </legend>
+        <div className='flex flex-col mt-2 space-y-3 sm:flex-row sm:space-x-5 sm:space-y-0'>
+          <NumberField
+            error={t('invalid-children')}
+            hint={`${currencyFormatter(config.taxCredits.child)} ${t('credit-per-child')}`}
+            id='children'
+            label={t('children')}
+            onChange={setChildrenInput}
+            placeholder='0'
+            step='1'
+            value={childrenInput}
+          />
+          <div className='flex-1 sm:pt-6'>
+            <label className='inline-flex items-center py-2 text-sm text-gray-700'>
+              <input
+                checked={hasSpouse}
+                className='mr-2 border-gray-300 rounded text-secondary focus:ring-secondary'
+                name='spouse'
+                onChange={e => setHasSpouse(e.target.checked)}
+                type='checkbox'
+              />
+              {t('spouse')} ({currencyFormatter(config.taxCredits.spouse)}{' '}
+              {t('per-month')})
+            </label>
+          </div>
+        </div>
+      </fieldset>
+      <Tracts tracts={deductions.tracts} />
       <Sidebar
-        salary={calculatedSalary}
-        socialSecurityTax={socialSecurityTax}
-        rentDeductions={rentDeductions}
+        deductions={deductions}
+        salary={salary}
+        showFamilyCredits={hasSpouse || parseAmount(childrenInput) >= 1}
+        socialSecurityTax={config.socialSecurityTax}
       />
     </>
   );

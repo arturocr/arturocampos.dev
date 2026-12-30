@@ -1,21 +1,29 @@
 import useTranslation from '@/i18n/useTranslation';
 import { currencyFormatter } from '@/lib/util';
+import type { Deductions } from '../../types';
 
 interface SidebarProps {
+  deductions: Deductions;
   salary: number;
-  rentDeductions: number;
+  showFamilyCredits: boolean;
   socialSecurityTax: number;
 }
 
 const Sidebar = ({
+  deductions,
   salary,
-  rentDeductions,
+  showFamilyCredits,
   socialSecurityTax,
 }: SidebarProps) => {
   const { t } = useTranslation();
-  const socialSecurityDeduction = (salary * socialSecurityTax) / 100;
-  const totalDeductions = rentDeductions + socialSecurityDeduction;
-  const retentionPercentage = (totalDeductions / salary) * 100 || 0;
+  const {
+    familyCredits,
+    incomeTax,
+    netSalary,
+    percentageRetained,
+    socialSecurity,
+    total,
+  } = deductions;
 
   return (
     <>
@@ -33,9 +41,18 @@ const Sidebar = ({
           <tr className='border-t border-gray-200'>
             <td className='py-2'>{t('income-taxes')}:</td>
             <td className='pr-2 font-mono text-right'>
-              {currencyFormatter(rentDeductions)}
+              {currencyFormatter(incomeTax)}
             </td>
           </tr>
+          {showFamilyCredits && (
+            <tr className='border-t border-gray-200'>
+              <td className='py-2'>{t('family-credits')}:</td>
+              <td className='pr-2 font-mono text-right'>
+                {familyCredits > 0 ? '-' : ''}
+                {currencyFormatter(familyCredits)}
+              </td>
+            </tr>
+          )}
           <tr className='border-t border-gray-200'>
             <td className='py-2'>
               {t('ccss')} (
@@ -45,7 +62,7 @@ const Sidebar = ({
               ):
             </td>
             <td className='pr-2 font-mono text-right'>
-              {currencyFormatter(socialSecurityDeduction)}
+              {currencyFormatter(socialSecurity)}
             </td>
           </tr>
           <tr className='border-t border-gray-200'>
@@ -53,7 +70,7 @@ const Sidebar = ({
               <strong>{t('total-deductions')}:</strong>
             </td>
             <td className='pr-2 font-mono text-right'>
-              {currencyFormatter(totalDeductions)}
+              {currencyFormatter(total)}
             </td>
           </tr>
           <tr className='border-t border-gray-200'>
@@ -61,7 +78,7 @@ const Sidebar = ({
               <strong>{t('net-salary')}:</strong>
             </td>
             <td className='pr-2 font-mono text-right'>
-              {currencyFormatter(salary - totalDeductions)}
+              {currencyFormatter(netSalary)}
             </td>
           </tr>
           <tr className='border-t border-b border-gray-200'>
@@ -69,8 +86,8 @@ const Sidebar = ({
               <strong>{t('percentage-retained')}:</strong>
             </td>
             <td className='pr-2 font-mono text-right'>
-              {retentionPercentage > 0 ? '~' : ''}
-              {(Math.round(retentionPercentage * 10000) / 10000).toFixed(2)}%
+              {percentageRetained > 0 ? '~' : ''}
+              {percentageRetained.toFixed(2)}%
             </td>
           </tr>
         </tbody>

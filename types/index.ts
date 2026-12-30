@@ -45,6 +45,10 @@ export interface CalculatorConfig {
   periodEnds: string;
   socialSecurityTax: number;
   sourceLink: string;
+  taxCredits: {
+    child: number;
+    spouse: number;
+  };
 }
 
 export interface CalculatorData {
@@ -53,10 +57,14 @@ export interface CalculatorData {
   config: CalculatorConfig;
 }
 
-export interface CalculatorState {
-  exchangeRate: number;
-  salary: number;
-  salaryCurrency: string;
+export interface Deductions {
+  familyCredits: number;
+  incomeTax: number;
+  netSalary: number;
+  percentageRetained: number;
+  socialSecurity: number;
+  total: number;
+  tracts: TractWithDeductible[];
 }
 
 export interface GTagEventParams {

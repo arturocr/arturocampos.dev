@@ -81,6 +81,7 @@ The site runs without these, but the related features need them. See `.env.templ
 | `pnpm lint:fix`  | Run oxlint with auto-fix                  |
 | `pnpm fmt`       | Format all files with oxfmt               |
 | `pnpm fmt:check` | Check formatting without writing          |
+| `pnpm test`      | Run the unit tests                        |
 
 ## Content
 
