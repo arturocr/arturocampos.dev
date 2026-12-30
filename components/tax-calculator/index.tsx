@@ -10,6 +10,7 @@ import NumberField from './number-field';
 import Sidebar from './sidebar';
 import Tracts from './tracts';
 import useExchangeRate from './use-exchange-rate';
+import useSharedSalary from './use-shared-salary';
 import type { CalculatorConfig, SalaryCurrency, Tract } from '../../types';
 
 interface CalculatorProps {
@@ -20,10 +21,13 @@ interface CalculatorProps {
 
 const Calculator = ({ config, salaryCurrencies, tracts }: CalculatorProps) => {
   const { t } = useTranslation();
-  const [salaryInput, setSalaryInput] = useState('');
-  const [salaryCurrency, setSalaryCurrency] = useState(
-    salaryCurrencies[0].value
-  );
+  const {
+    currency: salaryCurrency,
+    input,
+    setCurrency: setSalaryCurrency,
+    setInput: setSalaryInput,
+  } = useSharedSalary(salaryCurrencies[0].value);
+  const salaryInput = input ?? '';
   // `null` until the user types a rate, so theirs always wins over the fetched one
   const [rateInput, setRateInput] = useState<string | null>(null);
   const [childrenInput, setChildrenInput] = useState('');

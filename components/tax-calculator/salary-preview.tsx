@@ -1,13 +1,12 @@
 'use client';
 
-import { useState } from 'react';
-
 import useTranslation from '@/i18n/useTranslation';
 import { getDeductions, parseAmount } from '@/lib/tax-calculator';
 import { currencyFormatter } from '@/lib/util';
 import CurrencySelect from './currency-select';
 import NumberField from './number-field';
 import useExchangeRate from './use-exchange-rate';
+import useSharedSalary from './use-shared-salary';
 import type { CalculatorConfig, SalaryCurrency, Tract } from '../../types';
 
 interface SalaryPreviewProps {
@@ -25,8 +24,12 @@ const SalaryPreview = ({
   tracts,
 }: SalaryPreviewProps) => {
   const { t } = useTranslation();
-  const [salaryInput, setSalaryInput] = useState<string | null>(null);
-  const [currency, setCurrency] = useState('CRC');
+  const {
+    currency,
+    input: salaryInput,
+    setCurrency,
+    setInput: setSalaryInput,
+  } = useSharedSalary('CRC');
 
   const isInColones = currency === 'CRC';
   const { isUnavailable, rate } = useExchangeRate(!isInColones);
