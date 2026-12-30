@@ -2,7 +2,7 @@ const ContactLinks = () => (
   <ul className='flex flex-wrap justify-center list-none'>
     <li className='inline-flex mx-1'>
       <a
-        className='inline-block p-2 transition-colors text-middle hover:text-secondary'
+        className='inline-block p-2 transition-colors text-link hover:text-primary'
         href='https://x.com/arturocr'
         rel='noopener noreferrer'
         target='_blank'
@@ -20,7 +20,7 @@ const ContactLinks = () => (
     </li>
     <li className='inline-flex mx-1'>
       <a
-        className='inline-block p-2 transition-colors text-middle hover:text-secondary'
+        className='inline-block p-2 transition-colors text-link hover:text-primary'
         href='https://www.facebook.com/arturo025'
         rel='noopener noreferrer'
         target='_blank'
@@ -41,7 +41,7 @@ const ContactLinks = () => (
     </li>
     <li className='inline-flex mx-1'>
       <a
-        className='inline-block p-2 transition-colors text-middle hover:text-secondary'
+        className='inline-block p-2 transition-colors text-link hover:text-primary'
         href='https://www.linkedin.com/in/arturocr/'
         rel='noopener noreferrer'
         target='_blank'
@@ -64,7 +64,7 @@ const ContactLinks = () => (
     </li>
     <li className='inline-flex mx-1'>
       <a
-        className='inline-block p-2 transition-colors text-middle hover:text-secondary'
+        className='inline-block p-2 transition-colors text-link hover:text-primary'
         href='https://github.com/arturocr'
         rel='noopener noreferrer'
         target='_blank'
@@ -85,7 +85,7 @@ const ContactLinks = () => (
     </li>
     <li className='inline-flex mx-1'>
       <a
-        className='inline-block p-2 transition-colors text-middle hover:text-secondary'
+        className='inline-block p-2 transition-colors text-link hover:text-primary'
         href='https://keybase.io/arturocr'
         rel='noopener noreferrer'
         target='_blank'
@@ -105,7 +105,7 @@ const ContactLinks = () => (
     </li>
     <li className='inline-flex mx-1'>
       <a
-        className='inline-block p-2 transition-colors text-middle hover:text-secondary'
+        className='inline-block p-2 transition-colors text-link hover:text-primary'
         href='https://t.me/arturocr'
         rel='noopener noreferrer'
         target='_blank'
@@ -126,7 +126,7 @@ const ContactLinks = () => (
     </li>
     <li className='inline-flex mx-1'>
       <a
-        className='inline-block p-2 transition-colors text-middle hover:text-secondary'
+        className='inline-block p-2 transition-colors text-link hover:text-primary'
         href='&#109;&#097;&#105;&#108;&#116;&#111;:&#105;&#110;&#102;&#111;&#064;&#097;&#114;&#116;&#117;&#114;&#111;&#099;&#097;&#109;&#112;&#111;&#115;&#046;&#100;&#101;&#118;'
         rel='noopener noreferrer'
         target='_blank'

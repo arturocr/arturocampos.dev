@@ -11,16 +11,16 @@ interface HeadingProps {
 const Heading = ({ className, children, linkTo }: HeadingProps) => (
   <h1
     className={clsx(
-      'text-4xl font-bold leading-none tracking-tight text-center md:text-left md:font-extrabold md:text-5xl',
+      'pb-1 text-4xl font-bold leading-none tracking-tight text-primary md:font-extrabold md:text-5xl',
       className
     )}
   >
     {linkTo ? (
-      <Link href={linkTo} className='gradient-text'>
+      <Link href={linkTo} className='text-primary hover:text-link'>
         {children}
       </Link>
     ) : (
-      <span className='gradient-text'>{children}</span>
+      children
     )}
   </h1>
 );

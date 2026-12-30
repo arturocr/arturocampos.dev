@@ -1,15 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import useSWR from 'swr';
 
 import useTranslation from '@/i18n/useTranslation';
-import fetcher from '@/lib/fetcher';
 import { getDeductions, parseAmount } from '@/lib/tax-calculator';
 import { currencyFormatter } from '@/lib/util';
+import CurrencySelect from './currency-select';
 import NumberField from './number-field';
 import Sidebar from './sidebar';
 import Tracts from './tracts';
+import useExchangeRate from './use-exchange-rate';
 import type { CalculatorConfig, SalaryCurrency, Tract } from '../../types';
 
 interface CalculatorProps {
@@ -29,21 +29,12 @@ const Calculator = ({ config, salaryCurrencies, tracts }: CalculatorProps) => {
   const [childrenInput, setChildrenInput] = useState('');
   const [hasSpouse, setHasSpouse] = useState(false);
 
-  const { data, error } = useSWR<{ compra: number }>(
-    'https://tipodecambio.paginasweb.cr/api',
-    fetcher,
-    { revalidateOnFocus: false }
-  );
+  const { isUnavailable, rate: fetchedRate } = useExchangeRate();
 
   const isInColones = salaryCurrency === 'CRC';
-  const fetchedRate = parseAmount(data?.compra);
   const exchangeRate =
     rateInput === null ? fetchedRate : parseAmount(rateInput);
-  const isRateUnavailable =
-    !isInColones &&
-    rateInput === null &&
-    fetchedRate === 0 &&
-    Boolean(data || error);
+  const isRateUnavailable = !isInColones && rateInput === null && isUnavailable;
 
   const salary = parseAmount(salaryInput) * (isInColones ? 1 : exchangeRate);
   const deductions = getDeductions({
@@ -62,24 +53,11 @@ const Calculator = ({ config, salaryCurrencies, tracts }: CalculatorProps) => {
       <div className='flex flex-col my-4 space-y-3 sm:flex-row sm:space-x-5 sm:space-y-0'>
         <NumberField
           addon={
-            <div className='absolute inset-y-0 right-0 flex items-center'>
-              <label htmlFor='currency' className='sr-only'>
-                {t('currency')}
-              </label>
-              <select
-                className='h-full py-0 pl-2 pr-8 text-gray-500 bg-transparent border-transparent rounded-md focus:ring-secondary focus:border-secondary'
-                id='currency'
-                name='currency'
-                onChange={e => setSalaryCurrency(e.target.value)}
-                value={salaryCurrency}
-              >
-                {salaryCurrencies.map(({ value }) => (
-                  <option key={value} value={value}>
-                    {value}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <CurrencySelect
+              currencies={salaryCurrencies}
+              onChange={setSalaryCurrency}
+              value={salaryCurrency}
+            />
           }
           error={t('invalid-salary')}
           id='salary'

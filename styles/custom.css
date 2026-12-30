@@ -3,7 +3,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 120px; /* offset for sticky header */
+    scroll-padding-top: 88px; /* offset for sticky header */
   }
 
   hr {
@@ -27,10 +27,10 @@
 
   /* Global shared styles */
   a {
-    @apply text-middle hover:text-secondary;
+    @apply text-link hover:text-primary;
   }
 
-  :not(nav) > a:not(.gradient-text) {
+  :not(nav) > a {
     text-decoration-line: underline;
     text-decoration-color: transparent;
     text-underline-offset: 3px;
@@ -39,7 +39,7 @@
       text-decoration-color 0.3s ease;
   }
 
-  :not(nav) > a:not(.gradient-text):hover {
+  :not(nav) > a:hover {
     text-decoration-color: currentColor;
   }
 
@@ -100,29 +100,5 @@
   #menu-icon.opened > path:nth-child(3) {
     stroke-dasharray: 90 207;
     stroke-dashoffset: -134;
-  }
-}
-
-/* Gradient text */
-.gradient-text {
-  @apply inline-block pb-1 pr-1 text-secondary;
-}
-
-@supports (background-clip: text) and (-webkit-text-fill-color: transparent) {
-  .gradient-text {
-    @apply bg-gradient-to-r from-secondary via-middle to-accent;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-}
-
-@media (hover: hover) {
-  a.gradient-text {
-    @apply duration-200;
-    background-size: 100%;
-    transition-property: background-size;
-  }
-  a.gradient-text:hover {
-    background-size: 175%;
   }
 }

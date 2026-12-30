@@ -13,7 +13,7 @@ const ReadMore = ({ locale, title, url }: ReadMoreProps) => {
   return (
     <Link
       href={url}
-      className='group inline-flex items-center gap-1 font-medium text-middle hover:text-secondary'
+      className='group inline-flex items-center gap-1 font-medium text-link hover:text-primary'
     >
       <span className='sr-only'>{title}</span>
       <span className='not-sr-only'>{t('read-more')}</span>

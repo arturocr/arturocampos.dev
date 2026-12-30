@@ -16,7 +16,7 @@ const Header = ({ locale }: HeaderProps) => {
 
   return (
     <div className='sticky top-0 z-10 text-gray-600 bg-white/75 backdrop-blur-md md:mx-4 md:pt-4'>
-      <header className='container relative flex items-center px-4 py-6 mx-auto'>
+      <header className='container relative flex items-center px-4 py-2.5 mx-auto'>
         <div className='relative w-5/12'>
           <NavLinks />
         </div>
@@ -27,7 +27,7 @@ const Header = ({ locale }: HeaderProps) => {
             title={t('home')}
             className='inline-block px-2 text-current'
           >
-            <Logo className='w-10 stroke-2 group' />
+            <Logo className='w-auto h-9 stroke-2 group' />
           </Link>
         </div>
         <div className='flex justify-end w-5/12'>

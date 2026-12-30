@@ -15,10 +15,10 @@ Personal website and blog built with Next.js, TypeScript, and Tailwind CSS. Cont
 
 ```
 ├── app/
-│   ├── layout.tsx             # Root layout (metadata, GA scripts, CSS imports)
 │   ├── api/page-views/route.ts# Page views from Google Analytics
 │   └── [locale]/              # Locale-aware pages
-│       ├── layout.tsx         # Locale layout (Header + Footer)
+│       ├── layout.tsx         # Root layout (html lang, metadata, GA scripts, Header + Footer)
+│       ├── [...rest]/page.tsx # Sends unknown URLs to the 404 page
 │       ├── page.tsx           # Home
 │       ├── blog/
 │       │   ├── page.tsx       # Blog listing

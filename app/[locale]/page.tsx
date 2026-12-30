@@ -3,18 +3,17 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 
-import Heading from '@/components/heading';
 import MDXComponents from '@/components/mdx-components';
 import PostViews from '@/components/post-views';
 import PublishedDate from '@/components/published-date';
 import ReadMore from '@/components/read-more';
-import Vimeo from '@/components/vimeo';
-import YouTube from '@/components/youtube';
+import SalaryPreview from '@/components/tax-calculator/salary-preview';
 import { getTranslation } from '@/i18n/getTranslation';
 import { siteBaseUrl } from '@/lib/constants';
-import { getContent, getSortedPostsData } from '@/lib/content';
+import { getContent, getData, getSortedPostsData } from '@/lib/content';
 import { mdxOptions } from '@/lib/mdx';
 import { getLocalizedPath } from '@/lib/util';
+import type { CalculatorData } from '../../types';
 
 export async function generateMetadata({
   params,
@@ -52,25 +51,75 @@ export default async function Home({
     type: 'content',
   });
   const { t } = getTranslation(locale);
+  const { config, salaryCurrencies, tracts }: CalculatorData = JSON.parse(
+    getData('calculator-config.json')
+  );
+  const calculatorPath = getLocalizedPath(
+    locale,
+    '/projects/tax-calculator-crc'
+  );
   const latestPosts = getSortedPostsData({ locale }).slice(0, 3);
 
   return (
     <>
-      <Heading className='md:text-center!'>{frontMatter.title}</Heading>
-      <MDXRemote
-        source={content}
-        components={{
-          ...MDXComponents,
-          Image: Image as any,
-          Vimeo: Vimeo as any,
-          YouTube: YouTube as any,
-        }}
-        options={{ mdxOptions }}
-      />
+      <section className='grid items-center gap-6 md:grid-cols-[1fr_18rem] md:gap-12 md:pt-6'>
+        <Image
+          alt={t('photo-alt')}
+          className='object-cover size-40 rounded-2xl md:order-last md:size-72'
+          fetchPriority='high'
+          height={800}
+          preload
+          sizes='(min-width: 700px) 288px, 160px'
+          src='/images/arturo.jpg'
+          width={800}
+        />
+        <div>
+          <h1 className='text-5xl font-extrabold leading-none tracking-tight text-primary md:text-6xl'>
+            {frontMatter.title}
+          </h1>
+          <div className='mt-5 [&>p:first-child]:text-xl [&>p:first-child]:leading-relaxed'>
+            <MDXRemote
+              source={content}
+              components={MDXComponents}
+              options={{ mdxOptions }}
+            />
+          </div>
+        </div>
+      </section>
+      <section
+        aria-labelledby='calculator-heading'
+        className='grid gap-8 p-6 mt-12 rounded-2xl bg-secondary/10 md:grid-cols-2 md:gap-12 md:p-8'
+      >
+        <div>
+          <h2
+            className='text-3xl font-bold leading-tight tracking-tight text-primary'
+            id='calculator-heading'
+          >
+            {t('calculator')}
+          </h2>
+          <p className='mt-3'>{t('calculator-description')}.</p>
+          <p className='mt-5'>
+            <Link
+              className='font-medium underline decoration-current text-link hover:text-primary'
+              href={calculatorPath}
+            >
+              {t('full-breakdown')}
+            </Link>
+          </p>
+          <p className='mt-2 text-sm text-gray-600'>
+            <PostViews path={calculatorPath} />
+          </p>
+        </div>
+        <SalaryPreview
+          config={config}
+          salaryCurrencies={salaryCurrencies}
+          tracts={tracts}
+        />
+      </section>
       {latestPosts.length > 0 && (
-        <section className='mt-4'>
-          <h2 className='mb-6 text-2xl font-bold tracking-tight'>
-            <span className='gradient-text'>{t('latest-posts')}</span>
+        <section className='mt-12'>
+          <h2 className='mb-6 text-3xl font-bold tracking-tight text-primary'>
+            {t('latest-posts')}
           </h2>
           <div className='grid grid-cols-1 gap-6 md:grid-cols-3'>
             {latestPosts.map(post => {
@@ -86,7 +135,6 @@ export default async function Home({
                         alt={post.frontMatter.title}
                         className='w-full object-cover'
                         height={630}
-                        priority
                         quality={75}
                         src={post.frontMatter.image}
                         width={1200}
@@ -95,7 +143,10 @@ export default async function Home({
                   )}
                   <div className='flex flex-col gap-2 p-5 pt-3'>
                     <h3 className='text-lg font-semibold leading-snug'>
-                      <Link href={postPath} className='gradient-text'>
+                      <Link
+                        className='text-primary hover:text-link'
+                        href={postPath}
+                      >
                         {post.frontMatter.title}
                       </Link>
                     </h3>

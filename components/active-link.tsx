@@ -1,35 +1,41 @@
 'use client';
 
-import React, { Children, type ReactElement } from 'react';
+import type { ComponentPropsWithoutRef } from 'react';
+import clsx from 'clsx';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { LinkProps } from 'next/link';
 
-interface ActiveLinkProps extends LinkProps {
-  children: ReactElement<{ className?: string }>;
+interface ActiveLinkProps extends ComponentPropsWithoutRef<typeof Link> {
   activeClassName: string;
-  className?: string;
-  [key: string]: unknown;
+  href: string;
+  inactiveClassName: string;
 }
 
 const ActiveLink = ({
-  children,
   activeClassName,
+  className,
+  href,
+  inactiveClassName,
   ...props
 }: ActiveLinkProps) => {
-  const pathname = usePathname();
-  const child = Children.only(children);
-  const childClassName = child.props.className || '';
-  const className = pathname.startsWith(props.href as string)
-    ? `${childClassName} ${activeClassName}`.trim()
-    : childClassName;
+  // Prerendered English pages see the internal `/en/...` path, while the browser
+  // sees it without the prefix. Both have to match or the active style is lost.
+  const pathname = usePathname().replace(/^\/en(?=\/|$)/, '') || '/';
+  const isActive = pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <Link {...props} scroll>
-      {React.cloneElement(child, {
-        className: className || undefined,
-      })}
-    </Link>
+    <Link
+      {...props}
+      aria-current={
+        isActive ? (pathname === href ? 'page' : 'true') : undefined
+      }
+      className={clsx(
+        className,
+        isActive ? activeClassName : inactiveClassName
+      )}
+      href={href}
+      scroll
+    />
   );
 };
 

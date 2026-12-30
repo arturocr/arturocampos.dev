@@ -34,9 +34,9 @@ Commits are enforced by commitlint (conventional commits) via Husky. Allowed typ
 
 ```
 app/
-├── layout.tsx              # Root layout: HTML shell, GA scripts, metadata, CSS imports
 └── [locale]/
-    ├── layout.tsx          # Locale layout: Header + Footer with locale prop
+    ├── layout.tsx          # Root layout: HTML shell with lang, metadata, GA scripts, CSS imports, Header + Footer
+    ├── [...rest]/page.tsx  # Catch-all that sends unknown URLs to not-found.tsx
     ├── page.tsx            # Home page
     ├── not-found.tsx       # 404 page
     ├── blog/
@@ -114,4 +114,4 @@ Standalone feature under `components/tax-calculator/` with config in `data/calcu
 
 ### Layout
 
-`app/layout.tsx` is the root layout wrapping all pages with HTML shell, metadata, GA scripts, and CSS imports. `app/[locale]/layout.tsx` wraps each locale's pages with `Header` and `Footer`.
+`app/[locale]/layout.tsx` is the root layout (there is no `app/layout.tsx`), so `<html lang>` can use the locale. It wraps all pages with the HTML shell, metadata, GA scripts, CSS imports, `Header` and `Footer`.

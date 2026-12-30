@@ -10,7 +10,7 @@ const CustomLink = (props: ComponentPropsWithoutRef<'a'>) => {
     return (
       <Link
         href={href!}
-        className='transition-colors text-middle hover:text-secondary'
+        className='underline decoration-current underline-offset-3 transition-colors text-link hover:text-primary'
         {...props}
       ></Link>
     );
@@ -19,7 +19,7 @@ const CustomLink = (props: ComponentPropsWithoutRef<'a'>) => {
   if (isAnchorLink) {
     return (
       <a
-        className='transition-colors text-middle hover:text-secondary'
+        className='underline decoration-current underline-offset-3 transition-colors text-link hover:text-primary'
         href={href!}
         {...props}
       />
@@ -28,7 +28,7 @@ const CustomLink = (props: ComponentPropsWithoutRef<'a'>) => {
 
   return (
     <a
-      className='transition-colors text-middle hover:text-secondary'
+      className='underline decoration-current underline-offset-3 transition-colors text-link hover:text-primary'
       target='_blank'
       rel='noopener noreferrer'
       {...props}

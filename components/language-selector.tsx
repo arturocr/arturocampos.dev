@@ -147,7 +147,7 @@ const LanguageSelector = () => {
                   onKeyDown={e => handleMenuKeyDown(e, i)}
                   className={`flex items-center gap-2 w-full px-3 py-1.5 text-sm hover:bg-gray-50 transition-colors ${
                     loc === currentLocale
-                      ? 'text-secondary font-medium'
+                      ? 'text-link font-medium'
                       : 'text-gray-600'
                   }`}
                 >
