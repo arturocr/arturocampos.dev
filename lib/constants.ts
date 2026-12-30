@@ -5,7 +5,7 @@ const dateOptions: Intl.DateTimeFormatOptions = {
 };
 
 const description =
-  'Front-end Engineer, JavaScript enthusiast, and proud father';
+  'Senior Full-Stack Agentic Engineer, software and AI enthusiast, and proud father';
 
 const domain = 'arturocampos.dev';
 
@@ -17,7 +17,7 @@ const shortDateOptions: Intl.DateTimeFormatOptions = {
 
 const siteBaseUrl = `https://${domain}`;
 
-const title = 'Arturo Campos – Front-end Engineer';
+const title = 'Arturo Campos – Senior Full-Stack Agentic Engineer';
 
 export {
   dateOptions,
