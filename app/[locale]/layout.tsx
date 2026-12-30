@@ -1,4 +1,6 @@
+import clsx from 'clsx';
 import type { Metadata } from 'next';
+import { Inconsolata, Inter } from 'next/font/google';
 import Script from 'next/script';
 
 import Analytics from '@/components/analytics';
@@ -7,9 +9,17 @@ import Header from '@/components/header';
 import { description, ogImage, siteBaseUrl, title } from '@/lib/constants';
 import { GA_TRACKING_ID } from '@/lib/gtag';
 
-import '@/styles/custom.css';
+// Tailwind goes first, otherwise its reset overrides the base styles in custom.css
 import '@/styles/globals.css';
+import '@/styles/custom.css';
 import '@/styles/prism.css';
+
+// Downloaded at build time and served from this site
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const inconsolata = Inconsolata({
+  subsets: ['latin'],
+  variable: '--font-inconsolata',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteBaseUrl),
@@ -60,16 +70,12 @@ export default async function RootLayout({
   const { locale } = await params;
 
   return (
-    <html data-scroll-behavior='smooth' lang={locale}>
+    <html
+      className={clsx(inter.variable, inconsolata.variable)}
+      data-scroll-behavior='smooth'
+      lang={locale}
+    >
       <head>
-        <link
-          href='https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=optional'
-          rel='stylesheet'
-        />
-        <link
-          href='https://fonts.googleapis.com/css2?family=Inconsolata&display=optional'
-          rel='stylesheet'
-        />
         {process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID && (
           <script
             async

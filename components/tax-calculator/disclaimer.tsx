@@ -22,7 +22,12 @@ const Disclaimer = ({ config, locale }: DisclaimerProps) => {
         {new Date(periodBegins).toLocaleDateString(locale, shortDateOptions)}{' '}
         {t('to')}{' '}
         {new Date(periodEnds).toLocaleDateString(locale, shortDateOptions)}.{' '}
-        <a href={sourceLink} rel='noopener noreferrer' target='_blank'>
+        <a
+          className='underline decoration-current text-link hover:text-primary'
+          href={sourceLink}
+          rel='noopener noreferrer'
+          target='_blank'
+        >
           {t('source')}
         </a>
         .

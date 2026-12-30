@@ -12,7 +12,7 @@ const Breadcrumbs = ({ label, links }: BreadcrumbsProps) => (
       <Fragment key={link.href}>
         {index > 0 && <span aria-hidden='true'>/</span>}
         <Link
-          className='text-gray-600 underline-offset-3 hover:text-link hover:underline'
+          className='underline-offset-3 text-link hover:text-primary hover:underline'
           href={link.href}
         >
           {link.label}
